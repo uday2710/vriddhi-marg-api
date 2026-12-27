@@ -1,117 +1,82 @@
 # Vriddhi Marg: project overview
 
-Based on the project context last updated on 28 November 2026. Status: pre-validation concept, no code written.
+Last updated: 27 December 2026. Status: pre-validation concept, no code written.
 
 ## The idea
 
-Vriddhi Marg ("growth path") is a planned software product for Indian manufacturing MSMEs. It starts with small steel products and metal fabrication manufacturers in Hyderabad and Telangana.
+Vriddhi Marg ("growth path") is a planned receivables product for Indian manufacturing MSMEs. It shows an owner who owes them money, how late each payment is and who to follow up with next.
 
-The working theory is that growth stalls through a chain of linked problems:
+It is a focused collections tool, not another accounting package. Owners keep their existing accounting software, and Vriddhi Marg works from its data.
 
-1. An owner gets a new order or decides to expand.
-2. That exposes a capacity gap.
-3. Filling it exposes a funding gap.
-4. Funding or new buyers expose a readiness gap, such as missing certification or documents.
-5. Slow buyer payments add a cash-flow gap.
-6. The expansion stalls.
+The working theory is that slow buyer payments create a cash-flow gap that holds back a manufacturer's growth. This has not yet been tested with owners.
 
-The product should help an owner see where they are blocked and what to do next. This theory has not yet been tested with owners.
+## Decisions made
 
-## Two possible directions
+- **Product:** receivables is the direction. A second idea, growth guidance for owners planning an expansion, is parked.
+- **First customers:** manufacturing MSMEs only, starting with steel and metal fabrication around Hyderabad.
+- **Platform:** one responsive web app, with no native mobile app.
+- **Tally import:** it is part of the MVP, because staff who have to enter invoices twice will stop using the product.
+- **Multi-tenancy:** the system supports many companies from day one, with each company's data kept separate.
+- **Payment model:** a monthly subscription.
+- **Name:** Vriddhi Marg stays for now.
 
-The choice between these is open and depends on owner interviews.
+## What the MVP covers
 
-| | Direction A: Growth guidance | Direction B: Receivables Intelligence |
-|---|---|---|
-| Core job | Tells an owner how to expand | Tracks what customers owe and helps collect it |
-| Main features | Readiness map, sequenced plan, source-backed approvals, finance preparation, Q&A, network | Invoices, overdue payments, reminders, promise-to-pay, customer payment history, MSME evidence pack |
-| Payment model | One-time fee per growth project | Monthly subscription |
-| Strength | Less direct competition, high value per project | Natural recurring use, simpler MVP |
-| Weakness | No recurring revenue, heavy upkeep of regulatory content | Crowded space, double data entry unless Tally import exists |
+- Customer management
+- Invoice import from Tally's outstanding report, exported to Excel
+- Payment recording, including partial payments
+- Due dates and ageing
+- Reminders
+- Promise-to-pay tracking
+- Dashboard
 
-The suggested combination is Direction B as the recurring product and Direction A as a one-time upsell, under one brand. Only one would be built first. Both use payment-cycle data.
+Later work covers live Tally sync, disputes, payment analytics, TReDS readiness and accounting integrations.
 
-This repository is currently described around Direction B. That is not a final decision between the two.
+## Main product choices
 
-## Direction A: growth guidance
-
-The app first asks what kind of expansion the owner wants: more capacity at the same site, a second plant, depots or stockyards, a dealer network, a new product line, or a new buyer segment. The answer decides which of these areas apply:
-
-- Market and demand
-- Footprint and logistics. Freight is a large share of delivered cost for steel, so each plant has a limited radius.
-- Raw material and operations
-- Finance and payment cycle, which carries the most weight for steel
-- Legal and regulatory
-- Land and infrastructure
-- People and safety
-- Quality and certification, such as BIS and ISO 9001
-- Sales and network, including dealers, GeM, EPC contractors and associations
-- Systems
-- Risk
-- Export, only if relevant
-
-The free tier would cover the business profile and readiness map. The paid tier would add the sequenced plan, a source-backed approvals checklist, finance preparation and project Q&A for a limited period. Owners would see a sample section before paying.
-
-The network covers lenders, machinery and raw material suppliers, dealers, buyers and industry associations. It does not include advocate, CA or legal consultation.
-
-## Direction B: receivables
-
-The MVP covers customer management, invoice import, payments including partial payments, due dates and ageing, reminders, promise-to-pay tracking and a dashboard. Disputes, payment analytics, TReDS readiness and accounting integrations come later.
-
-Main product choices:
-
-- **Import:** Tally and Excel come first, not PDF with OCR.
+- **Import:** an Excel export is enough to start. PDF import with OCR is not in the MVP.
 - **Ageing:** it uses the contractual due date and separates overdue days from invoice age.
 - **Reminders:** email plus pre-filled WhatsApp links that the user sends. The WhatsApp Business API is deferred because it needs business verification, template approval and per-message fees.
-- **Risk scores:** they are never presented as credit ratings, and observed history is kept separate from predictions.
+- **Risk scores:** if added, they are never presented as credit ratings, and observed history is kept separate from predictions.
 - **MSME evidence:** the project's current understanding is that Sections 15 to 17 of the MSME Act protect micro and small suppliers only, not medium ones, and depend on Udyam registration and agreed terms. This needs checking against the Act before it is built in. The app may organise evidence but must not state legal conclusions.
 
-## Rules for regulatory content
+## Main risk
 
-These apply in either direction.
-
-- Each requirement is a structured, versioned record with its jurisdiction, trigger conditions, authority, legal basis, effective date, last verified date, source URL and confidence. The full field list belongs in the data model.
-- Each requirement is also classified as mandatory, conditional or recommended.
-- Users see one of four states: likely applicable, conditionally applicable, not indicated from the details supplied (which does not guarantee exemption), or needs expert review.
-- Deterministic rules decide applicability, thresholds, dependencies and validity. AI only explains and asks follow-up questions.
-- AI never invents a licence, claims a scheme is available or declares an owner compliant.
-- A change creates a new version. Expired or unverified guidance is flagged or withheld.
-- Sources are used in this order: Acts and gazette notifications, official department sites, official portals and FAQs, then professional commentary marked as such.
-- The app links to the National Single Window System and the Telangana single-window system instead of copying them.
+The space is crowded, with Tally, Zoho Books and Vyapar already serving these businesses. The product has to do collections clearly better than they do, without adding data entry. Their current features still need checking.
 
 ## Limits on what the product claims
 
 - It is never presented as an official government partner. "Udyam" stays out of the name for the same reason.
 - It never promises loan approval, subsidies, licences or contracts.
-- User details go to advertisers only with explicit consent. Any advertising comes later and is limited to qualified leads and labelled sponsored listings.
 - User data handling follows the DPDP Act. Document upload stays out of the MVP until consent, retention and breach handling are defined.
+- Any regulatory content shows its source and the date it was last verified. AI may explain it, but never decides whether a rule applies or declares an owner compliant.
 
 ## Planned technology
 
-An Angular responsive web app, an ASP.NET Core API, PostgreSQL, object storage, an LLM API with retrieval over approved sources, and an Indian payment gateway. There are no plans for microservices or a native app. An admin should be able to edit rules and source records without a deployment.
-
-An earlier Direction B draft proposed React, Java Spring Boot and AWS. .NET is preferred because it is the founder's strength.
+An ASP.NET Core API, PostgreSQL and one responsive Angular web app. There are no plans for microservices.
 
 ## Validation before building
 
-The first phase involves no code: interviews with steel and metal fabrication owners, then a small manual trial of each direction. For Direction A, that is a hand-made growth plan reviewed by a qualified person. For Direction B, it is a weekly ageing report and call list made from an owner's outstanding report. Owners paying for a trial is the signal to build.
+1. Interview steel and metal fabrication owners about how they track overdue invoices, who follows up, how much is stuck and what tool they use now.
+2. Run a small paid trial by hand. Take a few owners' outstanding report exports and send each one a weekly ageing report and call list.
+
+Building starts only after owners pay for the trial. Interviews alone show interest, not demand.
+
+## Parked: growth guidance
+
+This idea was an app that tells an owner how to expand, with a readiness map, a sequenced plan, source-backed approvals and finance preparation, sold as a one-time fee per project. It is parked because receivables has natural recurring use and a simpler MVP, while growth guidance needs heavy upkeep of regulatory content. It could return later as an add-on under the same brand.
 
 ## Open questions
 
-- Which direction comes first?
-- Which steel product category: structural fabrication, pipes and tubes, wire products, fasteners or furniture?
-- Does the founder build alone, and do customer visits fit alongside other commitments?
+- Which steel product category comes first: structural fabrication, pipes and tubes, wire products, fasteners or furniture?
 - Which association or lender provides the first introductions?
-- Who reviews regulatory content, and who carries liability for errors?
-- How do Tally, Zoho Books, Vyapar, myBillBook, collections tools, Telangana's single-window system and private compliance companies compare?
+- How do Tally, Zoho Books, Vyapar, myBillBook and dedicated collections tools compare?
 
 ## Not yet verified
 
 Do not rely on these until they are sourced:
 
 - Competitor features, especially Tally's current outstanding and reminder features
-- BIS mandatory-standard coverage for specific steel products
-- Pollution category for specific processes
-- Current advertising rules of professional bodies
-- Commission levels, lead prices, consultant fees and the product's own price points
+- How the MSME Act provisions apply to this product's users
+- The product's own price points
 - Trademark and domain availability for the name and its spelling variants
